@@ -1,0 +1,22 @@
+name: Build ESP32-C3 Bin
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and Merge Bin
+        run: |
+          curl -fsSL https://githubusercontent.com | sh
+          ./bin/arduino-cli config init
+          ./bin/arduino-cli config add board_manager.additional_urls https://github.io
+          ./bin/arduino-cli core update-index
+          ./bin/arduino-cli core install esp32:esp32
+          mkdir -p build
+          ./bin/arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc --output-dir build xcool.ino
+      - name: Upload Bin Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcool-firmware
+          path: build/xcool.ino.merged.bin
