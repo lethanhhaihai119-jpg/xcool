@@ -1,3 +1,5 @@
+#include <Arduino.h>
+
 #define BUZZER_PIN 5
 
 #define NOTE_E4  330
@@ -48,3 +50,4 @@ void loop() {
   }
   delay(1000);
 }
+
