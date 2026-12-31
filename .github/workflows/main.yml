@@ -17,7 +17,7 @@ jobs:
           cp xcool.ino src/main.cpp
           printf "[env:esp32c3]\nplatform = espressif32\nboard = esp32-c3-devkitm-1\nframework = arduino\nbuild_flags = -DARDUINO_USB_CDC_ON_BOOT=1 -DARDUINO_USB_MODE=1\n" > platformio.ini
           pio run
-          pio run -t mergebin
+          
       - name: Upload Bin Artifact
         uses: actions/upload-artifact@v4
         with:
